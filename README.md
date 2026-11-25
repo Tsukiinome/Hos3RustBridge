@@ -32,7 +32,7 @@ How each piece works, with addresses, is in [docs/how-it-works.md](docs/how-it-w
 ## Install
 
 1. HyperOS 3 (Android 15/16), arm64, Magisk / KernelSU / APatch.
-2. Flash the ready-made `HyperOS3_RustBridge_vX.Y.zip` from the [releases](../../releases) and reboot.
+2. Flash the ready-made `HyperOS3_RustBridge_vX.Y.zip` from the [releases](https://gitlab.com/kakashi1v1/HyperOS3-Rust-Bridge/-/releases) and reboot.
 3. Install the HyperOS 4 Rust app you want to try. For a system app such as the launcher, signature verification has
    to be disabled (core patch), exactly as on HyperOS 4.
 
