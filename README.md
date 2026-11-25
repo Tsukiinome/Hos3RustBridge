@@ -10,7 +10,7 @@ installs a runtime HyperOS 3 can host, the HyperOS 4 engine, and a few binary pa
 
 > **Status: experimental, community project.** The HyperOS 4 launcher (8.01.02.9239) boots and is usable on HyperOS 3
 > with this bridge, but several HyperOS 4 system features have no HyperOS 3 counterpart (see [docs/status.md](docs/status.md)).
-> The [HyperOS 4 Rust Launcher Mod](https://github.com/Mods-Center/HyperOS-Rust-Launcher-Mod) does **not** support
+> The [HyperOS 4 Rust Launcher Mod](https://gitlab.com/mods-center/HyperOS-Rust-Launcher-Mod) does **not** support
 > HyperOS 3. This repository exists so others can study and extend the bridge. Contributions are welcome
 > ([CONTRIBUTING.md](CONTRIBUTING.md)). Experimental launcher-side patches for HyperOS 3 are in
 > [launcher-patches/](launcher-patches/) (optional, educational).
