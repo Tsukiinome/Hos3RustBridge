@@ -1,5 +1,9 @@
 # HyperOS 3 Rust Bridge
 
+<!-- kashi-download -->
+**[⬇ Download HyperOS3_RustBridge_v1.2.zip](https://gitlab.com/api/v4/projects/89432888/packages/generic/HyperOS3-Rust-Bridge/1.2-4/HyperOS3_RustBridge_v1.2.zip)** · [all releases](https://gitlab.com/kakashi1v1/HyperOS3-Rust-Bridge/-/releases) · latest: `v1.2`
+<!-- /kashi-download -->
+
 A Magisk / KernelSU / APatch module that lets **HyperOS 4 Rust/Flutter apps** (the new `com.miui.home` launcher is the
 reference) start on **HyperOS 3**.
 
