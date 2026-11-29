@@ -77,3 +77,8 @@ EXPORT int ComputilityLevel_get_computility_level(void)      { int v, l; v1(&v, 
 EXPORT int ComputilityLevel_get_computility_version(void)    { int v, l; v1(&v, &l); return v; }
 EXPORT int ComputilityLevel_get_computility_level_v2(void)   { int v, l; v2(&v, &l); return l; }
 EXPORT int ComputilityLevel_get_computility_version_v2(void) { int v, l; v2(&v, &l); return v; }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Fork information (Tsukiinome). Lets `strings libkashins.dylib.so` / dlsym tell which bridge build is installed.
+// The shim logic above is by 🅺🅰🆂🅷🅸 (@kakashi1v1).
+EXPORT const char *kashins_version(void) { return "kashins 1.3-tsuki (fork by Tsukiinome, original by kakashi1v1)"; }

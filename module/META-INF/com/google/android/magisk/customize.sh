@@ -8,7 +8,9 @@ ui_print "
           / /__/ -_) _ \/ __/ -_) __/
           \___/\__/_//_/\__/\__/_/
 "
-ui_print "          HyperOS 3 Rust Bridge by 🅺🅰🆂🅷🅸"
+ui_print "          HyperOS 3 Rust Bridge v1.3-tsuki"
+ui_print "          Fork by Tsukiinome"
+ui_print "          Original bridge by 🅺🅰🆂🅷🅸 (@kakashi1v1)"
 ui_print " "
 
 OLD_RUNTIME_ID="hyperos_rustruntime_v4_minimal"   # older runtime overlay; this module replaces it

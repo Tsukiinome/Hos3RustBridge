@@ -1,7 +1,12 @@
 # HyperOS 3 Rust Bridge
 
+> **Fork by Tsukiinome** (`v1.3-tsuki`), based on the original
+> [HyperOS3-Rust-Bridge](https://gitlab.com/kakashi1v1/HyperOS3-Rust-Bridge) by **🅺🅰🆂🅷🅸 (@kakashi1v1)**, who wrote the
+> bridge, the patches, the shim and the documentation this project builds on. Released under the same MIT license;
+> see [CHANGELOG.md](CHANGELOG.md) for what this fork changes.
+
 <!-- kashi-download -->
-**[⬇ Download HyperOS3_RustBridge_v1.2.zip](https://gitlab.com/api/v4/projects/89432888/packages/generic/HyperOS3-Rust-Bridge/1.2-4/HyperOS3_RustBridge_v1.2.zip)** · [all releases](https://gitlab.com/kakashi1v1/HyperOS3-Rust-Bridge/-/releases) · latest: `v1.2`
+**Original release by Kashi (v1.2):** **[⬇ Download HyperOS3_RustBridge_v1.2.zip](https://gitlab.com/api/v4/projects/89432888/packages/generic/HyperOS3-Rust-Bridge/1.2-4/HyperOS3_RustBridge_v1.2.zip)** · [all releases](https://gitlab.com/kakashi1v1/HyperOS3-Rust-Bridge/-/releases) · latest: `v1.2`
 <!-- /kashi-download -->
 
 A Magisk / KernelSU / APatch module that lets **HyperOS 4 Rust/Flutter apps** (the new `com.miui.home` launcher is the
@@ -74,13 +79,14 @@ Termux) and `zip`. The Xiaomi binaries are not stored in this repository; the re
 | `module/` | Module scripts (Dynamic Installer by @BlassGO), init rc, permissions XML; binaries are added by the build |
 | `shim/` | `kashins.c`, the shim library, and its build script |
 | `patches/` | Binary patches for the runtime 1.5.0 libraries (Python, SHA-1 checked) |
-| `tools/` | `build_bridge.sh` |
+| `tools/` | `build_bridge.sh`; `check_inputs.sh` (verifies the runtime libraries before building); `find_missing_symbols.sh` (lists what another HyperOS 4 app needs that the bridge lacks) |
 | `launcher-patches/` | Optional, educational HyperOS 3 patches for the launcher's recents ([README](launcher-patches/README.md)) |
 | `docs/` | How it works, current status, list of HyperOS 4 runtime functions missing on HyperOS 3 |
 
 ## Credits
 
-- **🅺🅰🆂🅷🅸** ([@kakashi1v1](https://t.me/kakashi1v1)): bridge, patches, shim, documentation
+- **🅺🅰🆂🅷🅸** ([@kakashi1v1](https://t.me/kakashi1v1)): original author of the bridge, patches, shim and documentation
+- **Tsukiinome** ([GitHub](https://github.com/Tsukiinome)): this fork (`v1.3-tsuki`): maintenance, tooling and compatibility work
 - The original **HyperOS Rust Runtime v4 Minimal** module (author listed as "Codex"): the runtime 1.5.0 file set and
   the `hyos_spawner` init/SELinux setup this bridge builds on
 - **Dynamic Installer** by @BlassGO: module installer framework
