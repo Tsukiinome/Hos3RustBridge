@@ -12,7 +12,8 @@
 #   OS4_LIBS_DIR  from a HyperOS 4 device or ROM (/system_ext/lib64):
 #                   libhyper_os_flutter.so  libmisqlite3.so  librust_maml_sdk.so
 #
-# Needs: python3, clang (NDK or Termux), zip.
+# Needs: python3, clang (NDK or Termux; or set SHIM_PREBUILT), zip.
+# No stock files? tools/restore_originals.py rebuilds the 3 patched libraries from a release zip (see README).
 set -e
 RUNTIME=${1:?runtime dir}; OS4=${2:?HyperOS 4 libs dir}
 HERE=$(cd "$(dirname "$0")/.." && pwd)
@@ -40,7 +41,12 @@ python3 "$HERE/patches/patch_service_manager.py" "$RUNTIME/system_ext/lib64/libh
 python3 "$HERE/patches/patch_security_public.py" "$RUNTIME/system_ext/lib64/libhyper_os_security_public.so"       "$L/libhyper_os_security_public.so"
 
 # the shim
-SYSINFO="$RUNTIME/system/lib64/libsysinfo.dylib.so" OUT="$L/libkashins.dylib.so" bash "$HERE/shim/build.sh"
+# SHIM_PREBUILT=/path/libkashins.dylib.so skips compiling (no NDK/clang for arm64 Android available)
+if [ -n "${SHIM_PREBUILT:-}" ]; then
+    cp "$SHIM_PREBUILT" "$L/libkashins.dylib.so"
+else
+    SYSINFO="$RUNTIME/system/lib64/libsysinfo.dylib.so" OUT="$L/libkashins.dylib.so" bash "$HERE/shim/build.sh"
+fi
 
 rm -f "$OUT"
 (cd "$WORK" && zip -qr -9 "$OUT" .)

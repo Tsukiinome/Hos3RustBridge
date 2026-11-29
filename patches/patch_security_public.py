@@ -6,7 +6,8 @@ Err(..) -> Ok(0) = PERMISSION_GRANTED (the launcher is privileged; every permiss
 usage: patch_security_public.py in.so out.so"""
 import hashlib, struct, sys
 F = 0x456c
-ORIG = [0xd503233f, 0xa9bf7bfd, 0x910003fd, None, 0x92608009, 0x7200001f, 0x92608009, 0x9a9f1108, 0xaa090100,
+# (documentation only, not checked below; word 4 is `and x8, x0, #0xff00` as in the sibling wrappers - fixed by Tsukiinome)
+ORIG = [0xd503233f, 0xa9bf7bfd, 0x910003fd, None, 0x92781c08, 0x7200001f, 0x92608009, 0x9a9f1108, 0xaa090100,
         0xa8c17bfd, 0xd50323bf, 0xd65f03c0]
 SHA1 = '098ac591b328ebc367a8087f7c7e06d487153c30'   # runtime 1.5.0 build this patch was written for
 src, dst = sys.argv[1:3]

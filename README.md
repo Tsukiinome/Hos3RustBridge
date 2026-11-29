@@ -68,6 +68,10 @@ tools/build_bridge.sh RUNTIME_DIR OS4_LIBS_DIR [OUT_ZIP]
 - `OS4_LIBS_DIR`: `libhyper_os_flutter.so`, `libmisqlite3.so`, `librust_maml_sdk.so` from a HyperOS 4 device/ROM
   (`/system_ext/lib64`).
 
+No stock files? Unzip Kashi's release zip, take the three HyperOS 4 libraries and the unpatched runtime files from it,
+and run `tools/restore_originals.py system/system_ext/lib64 OUT_DIR` to rebuild the three originals the patches need
+(it verifies their SHA-1, so a wrong result is refused). `tools/check_inputs.sh RUNTIME_DIR` checks the whole set.
+
 The patch scripts check the SHA-1 of every input library, so they only touch the exact builds they were written
 for. The script copies, patches and builds the shim, then zips the module. Needs `python3`, `clang` (NDK or
 Termux) and `zip`. The Xiaomi binaries are not stored in this repository; the release zip contains them.
@@ -79,7 +83,7 @@ Termux) and `zip`. The Xiaomi binaries are not stored in this repository; the re
 | `module/` | Module scripts (Dynamic Installer by @BlassGO), init rc, permissions XML; binaries are added by the build |
 | `shim/` | `kashins.c`, the shim library, and its build script |
 | `patches/` | Binary patches for the runtime 1.5.0 libraries (Python, SHA-1 checked) |
-| `tools/` | `build_bridge.sh`; `check_inputs.sh` (verifies the runtime libraries before building); `find_missing_symbols.sh` (lists what another HyperOS 4 app needs that the bridge lacks) |
+| `tools/` | `build_bridge.sh`; `check_inputs.sh` (verifies the runtime libraries before building); `restore_originals.py` (rebuilds the stock runtime libraries from a release zip); `find_missing_symbols.sh` (lists what another HyperOS 4 app needs that the bridge lacks) |
 | `launcher-patches/` | Optional, educational HyperOS 3 patches for the launcher's recents ([README](launcher-patches/README.md)) |
 | `docs/` | How it works, current status, list of HyperOS 4 runtime functions missing on HyperOS 3 |
 
